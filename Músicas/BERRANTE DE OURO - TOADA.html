@@ -289,8 +289,115 @@ Vou cuidar melhor, porque foi ele que me deu vo...cê <b>
     ╞═╪═╪═╪═╡ ╞═╪═╪═╪═╡ ╞═╪═╪═╪═╡ ╞═╪═╪═╪═╡
 6°  │ │ │ │ │ │ │ │ │ │ │ │ │ │ │ │ │ 3 4 │
     ╘═╧═╧═╧═╛ ╘═╧═╧═╧═╛ ╘═╧═╧═╧═╛ ╘═╧═╧═╧═╛
-</div>
-    <!-- AQUI TERMINA A MÚSICA -->
+</pre>
 
-</body>
-</html>
+<!-- Painel de Controle de Rolagem (Sem os botões repetidos de tom) -->
+<div class="painel-rolagem nao-imprimir">
+    <button id="btn-autoscroll" onclick="alternarRolagem()">▶ Iniciar Rolagem</button>
+    <label for="velocidade">Velocidade:</label>
+    <input type="range" id="velocidade" min="1" max="10" value="3" onchange="atualizarVelocidade()">
+</div>
+
+
+<script>
+    // --- LÓGICA DE TRANSPOSIÇÃO DE TOM ---
+    const notas = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
+    let semitonsAtuais = 0;
+
+    function transporAcorde(acorde, semitons) {
+        // Encontra a nota base e o sufixo (ex: em "Am7", nota = "A", sufixo = "m7")
+        const match = acorde.trim().match(/^([A-G]#?| [A-G]b?)(.*)$/);
+        if (!match) return acorde;
+
+        let nota = match[1].trim();
+        const sufixo = match[2];
+
+        // Encontra a posição da nota no array
+        let index = notas.indexOf(nota);
+        if (index === -1) return acorde;
+
+        // Calcula a nova nota somando ou subtraindo os semitons
+        let novoIndex = (index + semitons) % 12;
+        if (novoIndex < 0) novoIndex += 12; // Garante que o índice não seja negativo
+
+        return notas[novoIndex] + sufixo;
+    }
+
+    function mudarTom(direcao) {
+        semitonsAtuais += direcao;
+        
+        // Atualiza o texto informativo do tom no painel
+        const display = document.getElementById("display-semitons");
+        if (semitonsAtuais === 0) {
+            display.innerText = "(Tom Original)";
+        } else {
+            display.innerText = (semitonsAtuais > 0 ? "+" : "") + semitonsAtuais + " Semitões";
+        }
+
+        // Procura todas as tags <span> dentro da classe .letra e altera os acordes
+        const spans = document.querySelectorAll(".letra span");
+        spans.forEach(span => {
+            span.innerText = transporAcorde(span.innerText, direcao);
+        });
+    }
+
+    // --- LÓGICA DE ROLAGEM AUTOMÁTICA ---
+    let rolagemAtiva = false;
+    let intervaloRolagem = null;
+
+    function alternarRolagem() {
+        const btn = document.getElementById("btn-autoscroll");
+        if (rolagemAtiva) {
+            clearInterval(intervaloRolagem);
+            btn.innerText = "▶ Iniciar Rolagem";
+            rolagemAtiva = false;
+        } else {
+            rolagemAtiva = true;
+            btn.innerText = "⏸ Pausar Rolagem";
+            iniciarIntervalo();
+        }
+    }
+
+    function iniciarIntervalo() {
+        if (intervaloRolagem) clearInterval(intervaloRolagem);
+        
+        const velocidadeInput = document.getElementById("velocidade").value;
+        // Transforma o valor do slider (1 a 10) em milissegundos de atualização
+        const tempo = 110 - (velocidadeInput * 10); 
+
+        intervaloRolagem = setInterval(() => {
+            window.scrollBy(0, 1); // Rola a tela 1 pixel para baixo
+        }, tempo);
+    }
+
+    function atualizarVelocidade() {
+        if (rolagemAtiva) {
+            iniciarIntervalo(); // Ajusta o ritmo em tempo real se estiver rolando
+        }
+    }
+	
+	function mudarTom(direcao) {
+    semitonsAtuais += direcao;
+    
+    // MUDANÇA AQUI: Tiramos o ".letra" para capturar todos os spans da página de uma vez só!
+    const spans = document.querySelectorAll("span");
+    spans.forEach(span => {
+        // Altera a nota de todos os spans e ignora apenas o display "Tom Atual" lá de cima
+        if (span.id !== "exibir-tom" && span.innerText.trim() !== "") {
+            span.innerText = transporAcorde(span.innerText, direcao);
+        }
+    });
+
+    // Atualiza o display do Tom Atual lá na barra de ferramentas superior
+    const tomExibicao = document.getElementById("exibir-tom");
+    let notaTomBase = tomOriginal.replace("m", "");
+    let sufixoTom = tomOriginal.includes("m") ? "m" : "";
+    
+    let indexTom = notas.indexOf(notaTomBase);
+    let novoIndexTom = (indexTom + semitonsAtuais) % 12;
+    if (novoIndexTom < 0) novoIndexTom += 12;
+    
+    tomExibicao.innerText = notas[novoIndexTom] + sufixoTom;
+}
+
+</script>
