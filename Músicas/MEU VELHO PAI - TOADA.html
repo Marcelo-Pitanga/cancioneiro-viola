@@ -1,183 +1,255 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
-    <title>MEU VELHO PAI - TOADA</title>
+    <title>MEU VELHO PAI - toada</title>
 
+    <!-- ESTILOS VISUAIS GERAIS (CSS) -->
     <style>
-        .musica {
-            font-family: 'Courier New', monospace;
-            font-size: 20px;
-            font-weight: bold;
-            line-height: 1.1;
-            white-space: pre;
-            overflow-x: auto;
-            margin: 0;
+        /* Configurações da página para exibição normal no monitor/celular */
+        body {
+            max-width: 21cm;
+            margin: auto;
+            padding: 20px;
+            font-family: Arial, sans-serif;
+            background: #ffffff;
+            color: #000;
         }
 
-        .musica p, .musica div, .musica pre {
-            margin: 0;
-            padding: 0;
+        /* Configuração do tamanho padrão da folha física */
+        @page {
+            size: A4;
+            margin: 1cm;
         }
 
-        .cifra {
-            color: red;
-            font-size: 20px;
-            font-weight: bold;
-            line-height: 1.0;
-        }
-
-        .tablatura {
-            font-family: 'Courier New', monospace;
-            font-size: 16px;
-            font-weight: normal;
-            line-height: 0.95;
-            margin: 0;
-        }
-
-        .diagramas {
-            font-family: 'Courier New', monospace;
-            font-size: 13px;
-            line-height: 1.0;
-            color: black;
-            font-weight: bold;
-        }
-
-        .Declamado {
-            font-family: 'Courier New', monospace;
-            font-size: 22px;
-            line-height: 1.6;
-            color: black;
-            font-weight: bold;
-        }
-
-        /* Estilo do botão de imprimir na tela */
-        .barra-acoes {
-            display: flex;
-            justify-content: flex-end;
-            margin-top: 12px;
-        }
-
-        .btn-imprimir {
-            background: linear-gradient(to bottom, #9c6a3b, #7a4a20, #5e3415);
-            color: #fff8dc;
-            border: 2px solid #4a2c12;
-            padding: 10px 18px;
-            font-size: 16px;
-            font-weight: bold;
-            border-radius: 4px;
-            cursor: pointer;
-            box-shadow: 2px 2px 5px rgba(0,0,0,0.3);
-        }
-
-        .btn-imprimir:hover {
-            filter: brightness(1.1);
-        }
-
-        /* Configurações exclusivas para impressão / salvar PDF em A4 */
+        /* Regras aplicadas exclusivamente no momento da impressão física */
         @media print {
-            @page {
-                size: A4 portrait;
-                margin: 10mm;
-            }
-
-            body {
-                -webkit-print-color-adjust: exact;
-                print-color-adjust: exact;
-            }
-
-            .barra-acoes {
+            /* Oculta os botões e painéis flutuantes para deixar a impressão limpa */
+            .nao-imprimir, .painel-rolagem {
                 display: none !important;
             }
 
-            .musica, .cifra {
-                font-size: 14.5px !important;
-                overflow-x: visible !important;
+            body {
+                margin: 0;
+                padding: 0;
+                font-size: 12pt !important;
             }
 
-            .tablatura {
-                font-size: 12px !important;
+            h1 {
+                margin-top: 0;
+                font-size: 18pt !important;
             }
 
-            .Declamado {
-                font-size: 15.5px !important;
-                line-height: 1.3 !important;
+            /* Compacta as fontes para garantir que o material caiba em 2 páginas */
+            .letra {
+                font-size: 12pt !important;
+                line-height: 1.1 !important;
             }
 
-            .diagramas {
-                font-size: 11px !important;
-                page-break-inside: avoid;
+            pre, .tablatura {
+                font-size: 10pt !important;
+                line-height: 1.0 !important;
             }
+        }
+
+        /* Título Principal */
+        h1 {
+            text-align: center;
+        }
+
+        /* Bloco Antigo de Informações (Mantido por compatibilidade) */
+        .info {
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        /* Estilização padrão para os acordes/letras em negrito */
+        .letra b {
+            font-weight: bold;
+            color: #8B4513;
+        }
+
+        /* Formatação da Tablatura da Introdução */
+        .tablatura {
+            font-family: "Courier New", monospace;
+            font-size: 16px;
+            line-height: 1.0;
+            white-space: pre;
+        }
+
+        /* ESTILO DO TRECHO DECLAMADO (Azul escuro, negrito e com recuo pedagógico) */
+        .declamado {
+            font-family: Arial, sans-serif;
+            font-size: 22px;
+            font-weight: bold;
+            color: #1a365d; /* Lindo tom de azul escuro profissional */
+            line-height: 1.5;
+            margin: 20px 0;
+            padding: 12px 18px;
+            background-color: #f4f7fa; /* Fundo suave para dar aspecto de caixa de dica */
+            border-left: 5px solid #2b6cb0; /* Barrinha azul na lateral esquerda */
+            border-radius: 4px;
+        }
+
+        /* Formatação da Letra com as Cifras */
+        .letra {
+            font-family: "Courier New", monospace;
+            font-size: 22px;
+            line-height: 1.2;
+            white-space: pre;
+        }
+
+        /* Configurações globais para blocos de texto pré-formatados */
+        pre {
+            font-family: "Courier New", monospace;
+            font-size: 18px;
+            line-height: 1.2;
+            white-space: pre;
+        }
+
+        /* Botões de Ação Superiores */
+        .botao {
+            padding: 10px 15px;
+            border: none;
+            background: #8B4513;
+            color: white;
+            cursor: pointer;
+            border-radius: 5px;
+            margin-right: 10px;
+        }
+
+        .botao:hover {
+            background: #A0522D;
+        }
+
+        /* Painel de Controle de Rolagem Automática Flutuante */
+        .painel-rolagem {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(139, 69, 19, 0.95); 
+            color: white;
+            padding: 12px 18px;
+            border-radius: 8px;
+            font-family: Arial, sans-serif;
+            z-index: 1000;
+            font-size: 14px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+        }
+
+        .painel-rolagem button {
+            background: white;
+            color: #8B4513;
+            border: none;
+            padding: 6px 12px;
+            font-weight: bold;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-right: 10px;
+        }
+
+        .painel-rolagem button:hover {
+            background: #f0f0f0;
+        }
+
+        .painel-rolagem input[type="range"] {
+            vertical-align: middle;
+            cursor: pointer;
+            accent-color: white; 
+        }
+
+        /* Formatação estrutural dos Diagramas de Acorde da Viola */
+        .diagrama-acorde {
+            font-family: "Courier New", monospace;
+            font-size: 16px;
+            line-height: 1.0 !important; /* Mantém as linhas ASCII coladas sem espaços vazios */
+            white-space: pre;
+            display: inline-block;
+        }
+
+        /* Alinhamento estrutural do cabeçalho de dados em colunas */
+        .info-container {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            font-family: sans-serif;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+
+        .info-row {
+            display: grid;
+            grid-template-columns: 350px 1fr; /* Coluna 1 fixa em 350px para alinhar os dados verticalmente */
+            gap: 20px; 
+        }
+
+        .info-item {
+            text-align: left; 
         }
     </style>
 </head>
+
 <body>
 
-    <!-- BARRA DO TÍTULO - CLICÁVEL PARA VOLTAR AO MENU -->
-    <a href="../index.html"
-       style="
-           position: relative;
-           display: flex;
-           align-items: center;
-           justify-content: center;
-           background: linear-gradient(
-               to bottom,
-               #9c6a3b,
-               #7a4a20,
-               #5e3415
-           );
-           color: #fff8dc;
-           padding: 12px 15px;
-           border: 3px solid #4a2c12;
-           border-radius: 4px;
-           font-size: 40px;
-           font-weight: bold;
-           text-decoration: none;
-           box-shadow:
-               inset 0 2px 2px rgba(255,255,255,0.15),
-               inset 0 -2px 2px rgba(0,0,0,0.3),
-               3px 3px 8px rgba(0,0,0,0.4);
-       ">
-        <span style="position: absolute; left: 40px; font-size: 40px;">♫</span>
-        <span>MEU VELHO PAI - TOADA</span>
-    </a>
-
-    <!-- BOTÃO PARA IMPRIMIR OU SALVAR EM PDF A4 -->
-    <div class="barra-acoes">
-        <button class="btn-imprimir" onclick="window.print()">🖨️ Imprimir / Salvar PDF (A4)</button>
+    <!-- BARRA DE FERRAMENTAS SUPERIOR (Invisível na impressão) -->
+    <div class="nao-imprimir" style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <a href="../index.html" style="text-decoration: none; color: #8B4513; font-weight: bold; margin-right: 10px;">
+            ⬅ Voltar
+        </a>
+        <button class="botao" onclick="window.print()">
+            🖨️ Imprimir
+        </button>
+        <button class="botao" onclick="mudarTom(-1)">♭ Baixar Tom</button>
+        <button class="botao" onclick="mudarTom(1)">♯ Subir Tom</button>
+        <span style="font-size: 14px; font-weight: bold; color: #8B4513;">Tom Atual: <span id="exibir-tom">C</span></span>
     </div>
 
-    <!-- AQUI COMEÇA A MÚSICA -->
-    <div class="musica">
-Interprete: Leo Canhoto e Robertinho			
-Composição: Leo Canhoto
-Ritmo: Toada                                                 <span style="color: red;">
-Tom: A        Introdução:  E  A  D  A  E  A                  </span></strong>
-<div class="tablatura">Viola 
+    <hr>
+
+    <!-- CABEÇALHO DO DOCUMENTO (Título e Metadados Alinhados) -->
+    <h2>🎼MEU VELHO PAI - toada 🎼</h2>
+
+    <div class="info-container">
+        <!-- Linha 1: Ficha Técnica -->
+        <div class="info-row">
+            <div class="info-item"><b>🎤 Intérprete:</b> Leo Canhoto e Robertinho</div>
+            <div class="info-item"><b>📝 Composição:</b> Leo Canhoto</div>
+        </div>
+        <!-- Linha 2: Informações de Execução -->
+        <div class="info-row">
+            <div class="info-item"><b>🎵 Tom:</b> <span>A</span></div>
+            <div class="info-item"><b>🎻 Introdução:</b> <span>E</span> <span>A</span> <span>D</span> <span>A</span> <span>E</span> <span>A</span></div>			
+        </div>
+    </div>
+                              
+    <!-- TABLATURA DA INTRODUÇÃO -->
+    <pre class="tablatura">   Viola 
 E ╓───9───7───5───4───4───2───0───0───2───3───4───0────────5──╖
 B ╟──10───9───7───5───5───3───2───2───3───4───5───2────────5──╢
 G#╟──────────────────────────────────────────────────3──2──5──╢
 E ╟──────────────────────────────────────────────────3──1──5──╢
-B ╙────────────────────────────────────────────────────────5──╜</div> <span class="cifra">
+B ╙────────────────────────────────────────────────────────5──╜</pre>
 
+    <!-- LETRA E CIFRAS DA MÚSICA -->
+    <pre class="letra"> <b>   
 
-
-           A              D              A </span> 
-Meu velho pai preste atenção no que lhe digo <span class="cifra">
-                                                E7 </span> 
-Meu pobre papai querido enxugue as lágrimas do rosto <span class="cifra">
-                     D          E7 </span> 
-Por que papai você chora tão sozinho   <span class="cifra">
-    D              E7                       A </span> 
-Me conta meu papaizinho o que lhe causa desgosto <span class="cifra">
-                     D          A </span> 
-Estou notando que você está cansado <span class="cifra">
-                    A7                          D </span> 
-Meu pobre velho adorado é seu filho que está falando <span class="cifra">
-                       E7           A </span> 
-Quero saber qual é a tristeza que existe <span class="cifra">
-        F#m          Bm           E7             A </span> 
-Não quero ver você triste por que é que está chorando. <span class="cifra">
+           <span>A</span>              <span>D</span>              <span>A </span> </b>
+Meu velho pai preste atenção no que lhe digo<b>
+                                                <span>E7 </span> </b>
+Meu pobre papai querido enxugue as lágrimas do rosto <b>
+                     <span>D</span>          <span>E7 </span> </b>
+Por que papai você chora tão sozinho<b>
+    <span>D</span>              <span>E7</span>                       <span>A </span> </b>
+Me conta meu papaizinho o que lhe causa desgosto<b>
+                     <span>D</span>          <span>A </span> </b>
+Estou notando que você está cansado<b>
+                    <span>A7</span>                          <span>D </span> </b>
+Meu pobre velho adorado é seu filho que está falando<b>
+                       <span>E7</span>           <span>A </span> </b>
+Quero saber qual é a tristeza que existe <b>
+        <span>F#m</span>          <span>Bm</span>           <span>E7</span>             <span>A </span> </b>
+Não quero ver você triste por que é que está chorando<b>
 
 
 	
@@ -187,22 +259,22 @@ Não quero ver você triste por que é que está chorando. <span class="cifra">
 				 
 			 
 
-               A            D           A </span> 
-Quando EU lhe vejo tão tristonho desse jeito <span class="cifra">
-                                              E7 </span> 
-Sinto estremecer meu peito ao pulsar meu coração <span class="cifra">
-                       D            E7 </span> 
-Meu pobre pai você sofreu pra me criar  <span class="cifra">
-      D              E7                     A </span> 
-Agora eu vou lhe cuidar esta é minha obrigação. <span class="cifra">
-                       D        A </span> 
-Não tenha medo meu velhinho adorado  <span class="cifra">
-                      A7                      D </span> 
-Estarei sempre a seu lado não lhe deixarei jamais <span class="cifra">
-                        E7          A </span> 
-Eu sou o sangue do teu sangue papaizinho <span class="cifra">
-         F#m          Bm            E7          A </span> 
-Não vou lhe deixar sozinho, não tenha medo meu pai. <span class="cifra">
+               <span>A</span>            <span>D</span>           <span>A </span> </b>
+Quando EU lhe vejo tão tristonho desse jeito<b>
+                                              <span>E7 </span> </b>
+Sinto estremecer meu peito ao pulsar meu coração<b>
+                       <span>D</span>            <span>E7 </span> </b>
+Meu pobre pai você sofreu pra me criar <b>
+      <span>D</span>              <span>E7</span>                     <span>A </span> </b>
+Agora eu vou lhe cuidar esta é minha obrigação.<b>
+                       <span>D</span>        <span>A </span> </b>
+Não tenha medo meu velhinho adorado <b>
+                      <span>A7</span>                      <span>D </span> </b>
+Estarei sempre a seu lado não lhe deixarei jamais <b>>
+                        <span>E7</span>          <span>A </span> </b>
+Eu sou o sangue do teu sangue papaizinho<b>
+         <span>F#m</span>          <span>Bm</span>            <span>E7</span>          <span>A </span> </b>
+Não vou lhe deixar sozinho, não tenha medo meu pai.<b>
 
 
 	
@@ -214,34 +286,34 @@ Não vou lhe deixar sozinho, não tenha medo meu pai. <span class="cifra">
 			  
 
 
-         A            D            A </span> 
-Você sofreu quando eu era ainda criança <span class="cifra">
-                                            E7 </span> 
-A sua grande esperança era me ver homem formado <span class="cifra">
-                           D           E7 </span> 
-Eu fiquei grande estou seguindo seu caminho <span class="cifra">
-     D           E7                           A </span> 
-E você ficou velhinho mas estou sempre a teu lado. <span class="cifra">
-                           D            A </span> 
-Meu pobre pai seus passos longos silenciaram <span class="cifra">
-                    A7                        D </span> 
-Seus cabelos branquearam, seu olhar se escureceu, <span class="cifra">
-                     E7          A </span> 
-A sua voz quase que nem se ouve mais  <span class="cifra">
-       F#m          Bm             E7         A </span> 
-Não tenha medo meu pai quem cuida de você sou eu. <span class="cifra">
+         <span>A</span>            <span>D</span>            <span>A </span> </b>
+Você sofreu quando eu era ainda criança <b>
+                                            <span>E7 </span> </b>
+A sua grande esperança era me ver homem formado <b>
+                           <span>D</span>           <span>E7 </span> </b>
+Eu fiquei grande estou seguindo seu caminho <b>
+     <span>D</span>           <span>E7</span>                           <span>A </span> </b>
+E você ficou velhinho mas estou sempre a teu lado. <b>
+                           <span>D</span>            <span>A </span> </b>
+Meu pobre pai seus passos longos silenciaram <b>
+                    <span>A7</span>                        <span>D </span> </b>
+Seus cabelos branquearam, seu olhar se escureceu, <b>>
+                     <span>E7</span>          <span>A </span> </b>
+A sua voz quase que nem se ouve mais  <b>
+       <span>F#m</span>          <span>Bm</span>             <span>E7 </span>        <span>A </span> </b>
+Não tenha medo meu pai quem cuida de você sou eu.<b>
 
 
-          E7           D            A </span> 
-Meu papaizinho não precisa mais chorar <span class="cifra"> 
-                      E7         D           A     A7 </span> 
-Saiba que não vou deixar você sozinho abandonado <span class="cifra">
-             D            E7             A </span> 
-Eu sou seu guia, sou seu tempo sou seus passos <span class="cifra">
-         F#m             Bm             E7          A </span> 
-Sou sua luz e sou seus braços, sou seu filho idolatrado. <div class="diagramas"> 
+          <span>E7</span>           <span>D</span>            <span>A </span> </b>
+Meu papaizinho não precisa mais chorar <b>
+                      <span>E7</span>         <span>D</span>           <span>A</span>     <span>A7 </span> </b>
+Saiba que não vou deixar você sozinho abandonado <b>
+             <span>D</span>            <span>E7</span>             <span>A </span> ></b>
+Eu sou seu guia, sou seu tempo sou seus passos <b>
+         <span>F#m</span>             <span>Bm</span>             <span>E7</span>          <span>A </span> </b>
+Sou sua luz e sou seus braços, sou seu filho idolatrado. <b>
 
-               A       D	  E7         F#m        Bm    
+        <span>A</span>          <span>D</span>	      <span>E7</span>        <span>F#m</span>        <span>Bm</span></b>
 	╒═╤═╤═╤═╕  ╒═╤═╤═╤═╕  ╒═╤═╤═╤═╕  ╒═╤═╤═╤═╕  ╒═╤═╤═╤═╕		
 1°	│ │ 1 │ │  │ │ 1 │ │  │ │ │ │ │  │ │ 1 │ │  │ │ │ │ │
 	╞═╪═╪═╪═╡  ╞═╪═╪═╪═╡  ╞═╪═╪═╪═╡  ╞═╪═╪═╪═╡  ╞═╪═╪═╪═╡
@@ -255,8 +327,115 @@ Sou sua luz e sou seus braços, sou seu filho idolatrado. <div class="diagramas"
 	╞═╪═╪═╪═╡  ╞═╪═╪═╪═╡  ╞═╪═╪═╪═╡  ╞═╪═╪═╪═╡  ╞═╪═╪═╪═╡
 6°	│ │ │ │ │  │ │ │ │ │  │ │ │ │ │  │ │ │ │ │  │ │ │ │ │
 	╘═╧═╧═╧═╛  ╘═╧═╧═╧═╛  ╘═╧═╧═╧═╛  ╘═╧═╧═╧═╛  ╘═╧═╧═╧═╛
-    </div>
-<!-- AQUI TERMINA A MÚSICA --> 
+</pre>
 
-</body>
-</html>
+<!-- Painel de Controle de Rolagem (Sem os botões repetidos de tom) -->
+<div class="painel-rolagem nao-imprimir">
+    <button id="btn-autoscroll" onclick="alternarRolagem()">▶ Iniciar Rolagem</button>
+    <label for="velocidade">Velocidade:</label>
+    <input type="range" id="velocidade" min="1" max="10" value="3" onchange="atualizarVelocidade()">
+</div>
+
+
+<script>
+    // --- LÓGICA DE TRANSPOSIÇÃO DE TOM ---
+    const notas = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
+    let semitonsAtuais = 0;
+
+    function transporAcorde(acorde, semitons) {
+        // Encontra a nota base e o sufixo (ex: em "Am7", nota = "A", sufixo = "m7")
+        const match = acorde.trim().match(/^([A-G]#?| [A-G]b?)(.*)$/);
+        if (!match) return acorde;
+
+        let nota = match[1].trim();
+        const sufixo = match[2];
+
+        // Encontra a posição da nota no array
+        let index = notas.indexOf(nota);
+        if (index === -1) return acorde;
+
+        // Calcula a nova nota somando ou subtraindo os semitons
+        let novoIndex = (index + semitons) % 12;
+        if (novoIndex < 0) novoIndex += 12; // Garante que o índice não seja negativo
+
+        return notas[novoIndex] + sufixo;
+    }
+
+    function mudarTom(direcao) {
+        semitonsAtuais += direcao;
+        
+        // Atualiza o texto informativo do tom no painel
+        const display = document.getElementById("display-semitons");
+        if (semitonsAtuais === 0) {
+            display.innerText = "(Tom Original)";
+        } else {
+            display.innerText = (semitonsAtuais > 0 ? "+" : "") + semitonsAtuais + " Semitões";
+        }
+
+        // Procura todas as tags <span> dentro da classe .letra e altera os acordes
+        const spans = document.querySelectorAll(".letra span");
+        spans.forEach(span => {
+            span.innerText = transporAcorde(span.innerText, direcao);
+        });
+    }
+
+    // --- LÓGICA DE ROLAGEM AUTOMÁTICA ---
+    let rolagemAtiva = false;
+    let intervaloRolagem = null;
+
+    function alternarRolagem() {
+        const btn = document.getElementById("btn-autoscroll");
+        if (rolagemAtiva) {
+            clearInterval(intervaloRolagem);
+            btn.innerText = "▶ Iniciar Rolagem";
+            rolagemAtiva = false;
+        } else {
+            rolagemAtiva = true;
+            btn.innerText = "⏸ Pausar Rolagem";
+            iniciarIntervalo();
+        }
+    }
+
+    function iniciarIntervalo() {
+        if (intervaloRolagem) clearInterval(intervaloRolagem);
+        
+        const velocidadeInput = document.getElementById("velocidade").value;
+        // Transforma o valor do slider (1 a 10) em milissegundos de atualização
+        const tempo = 110 - (velocidadeInput * 10); 
+
+        intervaloRolagem = setInterval(() => {
+            window.scrollBy(0, 1); // Rola a tela 1 pixel para baixo
+        }, tempo);
+    }
+
+    function atualizarVelocidade() {
+        if (rolagemAtiva) {
+            iniciarIntervalo(); // Ajusta o ritmo em tempo real se estiver rolando
+        }
+    }
+	
+	function mudarTom(direcao) {
+    semitonsAtuais += direcao;
+    
+    // MUDANÇA AQUI: Tiramos o ".letra" para capturar todos os spans da página de uma vez só!
+    const spans = document.querySelectorAll("span");
+    spans.forEach(span => {
+        // Altera a nota de todos os spans e ignora apenas o display "Tom Atual" lá de cima
+        if (span.id !== "exibir-tom" && span.innerText.trim() !== "") {
+            span.innerText = transporAcorde(span.innerText, direcao);
+        }
+    });
+
+    // Atualiza o display do Tom Atual lá na barra de ferramentas superior
+    const tomExibicao = document.getElementById("exibir-tom");
+    let notaTomBase = tomOriginal.replace("m", "");
+    let sufixoTom = tomOriginal.includes("m") ? "m" : "";
+    
+    let indexTom = notas.indexOf(notaTomBase);
+    let novoIndexTom = (indexTom + semitonsAtuais) % 12;
+    if (novoIndexTom < 0) novoIndexTom += 12;
+    
+    tomExibicao.innerText = notas[novoIndexTom] + sufixoTom;
+}
+
+</script>
