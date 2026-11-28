@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>MÃE DE CARVÃO - cateretê</title>
+
+<style>
+
+/* Página normal */
+body{
+    max-width: 21cm;
+    margin:auto;
+    padding:20px;
+    font-family:Arial, sans-serif;
+    background:#ffffff;
+    color:#000;
+}
+
+/* Formato A4 */
+@page{
+    size:A4;
+    margin:1cm;
+}
+
+/* Impressão */
+@media print{
+
+    .nao-imprimir, .painel-rolagem {
+        display:none !important;
+    }
+
+    body{
+        margin:0;
+        padding:0;
+        font-size: 12pt !important;
+    }
+
+    h1{
+        margin-top:0;
+        font-size: 18pt !important;
+    }
+
+    /* Reduz o tamanho da letra e cifra para caber em 2 páginas e liberar espaço para os diagramas */
+    .letra {
+        font-size: 12pt !important;
+        line-height: 1.1 !important;
+    }
+
+    pre, .tablatura {
+        font-size: 10pt !important;
+        line-height: 1.0 !important;
+    }
+}
+
+h1{
+    text-align:center;
+}
+
+.info{
+    margin-bottom:15px;
+    font-size:14px;
+}
+.letra b{
+    font-weight:bold;
+    color:#8B4513;
+}
+
+.tablatura{
+    font-family:"Courier New", monospace;
+    font-size:16px;
+    line-height:1.0;
+    white-space:pre;
+}
+
+.letra{
+    font-family:"Courier New", monospace;
+    font-size:22px;
+    line-height:1.2;
+    white-space:pre;
+}
+
+pre{
+    font-family:"Courier New", monospace;
+    font-size:18px;
+    line-height:1.2;
+    white-space:pre;
+}
+
+.botao{
+    padding:10px 15px;
+    border:none;
+    background:#8B4513;
+    color:white;
+    cursor:pointer;
+    border-radius:5px;
+    margin-right:10px;
+}
+
+.botao:hover{
+    background:#A0522D;
+}
+
+/* Painel de Controle de Rolagem Flutuante */
+.painel-rolagem {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: rgba(139, 69, 19, 0.95); 
+    color: white;
+    padding: 12px 18px;
+    border-radius: 8px;
+    font-family: Arial, sans-serif;
+    z-index: 1000;
+    font-size: 14px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+}
+
+.painel-rolagem button {
+    background: white;
+    color: #8B4513;
+    border: none;
+    padding: 6px 12px;
+    font-weight: bold;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-right: 10px;
+}
+
+.painel-rolagem button:hover {
+    background: #f0f0f0;
+}
+
+.painel-rolagem input[type="range"] {
+    vertical-align: middle;
+    cursor: pointer;
+    accent-color: white; 
+}
+
+.diagrama-acorde {
+    font-family: "Courier New", monospace;
+    font-size: 16px;
+    line-height: 1.0 !important; /* Força as linhas a ficarem coladas */
+    white-space: pre;
+    display: inline-block; /* Permite colocar um ao lado do outro */
+    margin-right: 20px;    /* Dá um espaço elegante entre cada acorde */
+}
+
+
+</style>
+
+</head>
+
+<body>
+
+<div class="nao-imprimir" style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+
+    <a href="../index.html" style="text-decoration: none; color: #8B4513; font-weight: bold; margin-right: 10px;">
+        ⬅ Voltar
+    </a>
+
+    <button
+        class="botao"
+        onclick="window.print()">
+        🖨️ Imprimir
+    </button>
+
+    <!-- Novos botões de alterar o tom -->
+    <button class="botao" onclick="mudarTom(-1)">♭ Baixar Tom</button>
+    <button class="botao" onclick="mudarTom(1)">♯ Subir Tom</button>
+    <span style="font-size: 14px; font-weight: bold; color: #8B4513;">Tom Atual: <span id="exibir-tom">C</span></span>
+
+</div>
+
+<hr>
+
+<style>
+  .info-container {
+    display: flex;
+    flex-direction: column;
+    gap: 8px; /* Espaço vertical entre as linhas */
+    font-family: sans-serif;
+    margin-top: 15px;
+    font-size: 14px;
+  }
+
+  .info-row {
+    display: grid;
+    /* Divide a linha em duas colunas: a primeira com 220px e a segunda pega o resto */
+    grid-template-columns: 220px 1fr; 
+    gap: 20px; 
+  }
+
+  .info-item {
+    /* Garante que o conteúdo fique alinhado à esquerda dentro da sua coluna */
+    text-align: left; 
+  }
+</style>
+
+
+<h2>🎼 MÃE DE CARVÃO - cateretê 🎼</h2>
+
+<div class="info-container">
+    <!-- Primeira Linha: Intérprete e Composição -->
+    <div class="info-row">
+        <div class="info-item"><b>🎤Intérprete:</b>Liu e Léu</div>
+        <div class="info-item"><b>📝Composição:</b>Caetano Erba / Tião do Carro</div>
+    </div>
+
+    <!-- Segunda Linha: Tom e Introdução -->
+    <div class="info-row">
+        <div class="info-item"><b>🎵 Tom:</b> C </div> 
+        <div class="info-item"><b>🎻 Introdução:</b> C   G   C   G   C </div>
+    </div>
+</div>
+
+<pre class="tablatura">
+E ╓────────────────────────────┬──────────────────────────╖
+B ╟──────────5──3─────────5────┼─────────5──3─────────5───╢
+G#╟───────4────────────4───────┼─────4────────────4───────╢
+E ╟────3────────────5──────────┼──3────────────5──────────╢
+B ╙────────────────────────────┴──────────────────────────╜ </pre>
+<pre class="letra"><b>
+            <span>G</span>                 <span>C</span> </b>
+Montado no lombo da louca saudade<b>
+            <span>G</span>                  <span>C</span> </b>
+Deixei a cidade voltei pro sertão<b>
+               <span>G</span>               <span>C</span> </b>
+Fui ver minha casa na velha fazenda<b>
+             <span>G</span>                <span>C</span> </b>
+O rancho a moenda o velho galpão<b>
+               <span>E</span>                  <span>Am</span> </b>
+Cheguei de mansinho olhando pros lados<b>
+               <span>D</span>                 <span>G</span> </b>
+Meus olhos molhados de tanta emoção<b>
+              <span>F</span>                 <span>C</span> </b>
+Passei a cerquinha de arame farpado<b>
+               <span>G</span>                    <span>C</span> </b>
+O angico encorpado me olhou do espigão<b>
+
+
+
+   Introdução: ( D  F  G  C )  ( D  F  G  C )
+
+
+             <span>G</span>                    <span>C</span> </b>
+Na porta do rancho bem rente a soleira<b>
+               <span>G</span>                    <span>C</span> </b>
+Esbarrei na roseira, levei um arranhão<b>
+           <span>G</span>                 <span>C</span> </b>
+A linda roseira de rosas vermelhas<b>
+           <span>G</span>                <span>C</span> </b>
+Puxava a orelha do  filho fujão<b>
+            <span>E</span>                <span>Am</span> </b>
+Passei a saleta e fui pra cozinha<b>
+                <span>D</span>             <span>G</span> </b>
+No canto ainda tinha o velho fogão<b>
+             <span>F</span>                 <span>C</span> </b>
+Olhei pra parede meus olhos pararam<b>
+              <span>G</span>                  <span>C</span> </b>
+E meus pés ficaram pregados no chão<b>
+
+
+
+Introdução: ( D  F  G  C )  ( D  F  G  C )
+
+
+
+
+           <span>G</span>                <span>C</span> </b>
+Revi na parede um rosto traçado<b>
+                 <span>G</span>                  <span>C</span> </b>
+Que a tempos passados eu fiz de carvão<b>
+              <span>G</span>               <span>C</span> </b>
+O tempo e a chuva molhou o reboque<b>
+             <span>G</span>                   <span>C</span> </b>
+Que fez o retoque com tal perfeição<b>
+             <span>E</span>                <span>Am</span> </b>
+Me fez eu criança envolto na manta<b>
+            <span>D</span>                    <span>G</span> </b>
+No colo da santa seguro em tuas mãos<b>
+              <span>F</span>                   <span>C</span> </b>
+Seus olhos estavam radiantes de brilho<b>
+             <span>G</span>                  <span>C</span>  <span>C7</span> </b>
+Segurando o filho e dando a benção<b>
+
+
+                <span>F</span>               <span>C</span> </b>
+Fechei os meus olhos rezei para ela<b>
+            <span>G</span>                <span>C</span> </b>
+Pintada na tela da minha ilusão<b>
+             <span>G</span>                 <span>C</span> </b>
+Mãezinha querida meu grande tesouro<b>
+          <span>G</span>                 <span>C</span> </b>
+Você é de ouro e não de carvão<b>
+              <span>F</span>                  <span>C</span> </b>
+No mundo onde ando de loucas estradas<b>
+                <span>G</span>               <span>C</span> </b>
+Eu sei não sou nada sem a sua proteção<b>
+
+   Introdução Final: D  F  G  C
+
+<pre class="diagrama-acorde">
+       C         G         F         E         Am        D
+   ╒═╤═╤═╤═╕ ╒═╤═╤═╤═╕ ╒═╤═╤═╤═╕ ╒═╤═╤═╤═╕ ╒═╤═╤═╤═╕ ╒═╤═╤═╤═╕
+1° │ │ │ │ │ │ │ │ │ │ 1 1 1 1 1 │ │ │ │ │ │ │ │ │ │ │ │ 1 │ │
+   ├─┼─┼─┼─┤ ├─┼─┼─┼─┤ ├─┼─┼─┼─┤ ├─┼─┼─┼─┤ ├─┼─┼─┼─┤ ├─┼─┼─┼─┤
+2° │ │ │ │ │ │ │ │ │ │ │ │ │ │ │ │ │ │ │ │ │ │ │ │ │ │ 2 │ │ │
+   ├─┼─┼─┼─┤ ├─┼─┼─┼─┤ ├─┼─┼─┼─┤ ├─┼─┼─┼─┤ ├─┼─┼─┼─┤ ├─┼─┼─┼─┤
+3° 1 1 1 1 1 1 1 1 1 1 │ │ │ │ │ │ │ │ │ │ │ │ │ │ │ 3 │ │ 4 │
+   ├─┼─┼─┼─┤ ├─┼─┼─┼─┤ ├─┼─┼─┼─┤ ├─┼─┼─┼─┤ ├─┼─┼─┼─┤ ├─┼─┼─┼─┤
+4° │ │ 2 │ │ │ │ │ │ │ │ │ │ │ │ │ │ │ │ │ │ │ │ │ │ │ │ │ │ │
+   ├─┼─┼─┼─┤ ├─┼─┼─┼─┤ ├─┼─┼─┼─┤ ├─┼─┼─┼─┤ ├─┼─┼─┼─┤ ├─┼─┼─┼─┤
+5° │ │ │ 3 │ │ │ │ │ │ │ │ │ │ │ │ │ │ │ │ │ │ 1 │ │ │ │ │ │ │
+   ├─┼─┼─┼─┤ ├─┼─┼─┼─┤ ├─┼─┼─┼─┤ ├─┼─┼─┼─┤ ├─┼─┼─┼─┤ ├─┼─┼─┼─┤
+6° │ │ │ │ │ │ │ │ │ │ │ │ │ │ │ │ │ │ │ │ │ 2 │ 3 4 │ │ │ │ │
+   ├─┼─┼─┼─┤ ├─┼─┼─┼─┤ ├─┼─┼─┼─┤ ├─┼─┼─┼─┤ ├─┼─┼─┼─┤ ├─┼─┼─┼─┤
+7° │ │ │ │ │ │ │ │ │ │ │ │ │ │ │ │ │ │ │ │ │ │ │ │ │ │ │ │ │ │
+   ├─┼─┼─┼─┤ ├─┼─┼─┼─┤ ├─┼─┼─┼─┤ ├─┼─┼─┼─┤ ├─┼─┼─┼─┤ ├─┼─┼─┼─┤
+8° │ │ │ │ │ │ │ │ │ │ │ │ │ │ │ │ │ │ │ │ │ │ │ │ │ │ │ │ │ │
+   ╘═╧═╧═╧═╛ ╘═╧═╧═╧═╛ ╘═╧═╧═╧═╛ ╘═╧═╧═╧═╛ ╘═╧═╧═╧═╛ ╘═╧═╧═╧═╛
+
+
+
+
+
+</pre>
+
+<!-- Painel de Controle de Rolagem -->
+<div class="painel-rolagem">
+    <button id="btn-autoscroll" onclick="alternarRolagem()">▶ Iniciar</button>
+    <label for="velocidade">Velocidade:</label>
+    <input type="range" id="velocidade" min="1" max="10" value="3" onchange="atualizarVelocidade()">
+</div>
+
+<script>
+    // --- LÓGICA DE TRANSPOSIÇÃO DE TOM ---
+    const notas = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
+    let semitonsAtuais = 0;
+
+    function transporAcorde(acorde, semitons) {
+        const match = acorde.match(/^([A-G]#?| [A-G]b?)(.*)$/);
+        if (!match) return acorde;
+
+        let nota = match[1];
+        const sufixo = match[2];
