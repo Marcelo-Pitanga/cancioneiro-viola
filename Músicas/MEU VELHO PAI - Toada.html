@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <title>MEU VELHO PAI - toada</title>
+
+    <!-- ESTILOS VISUAIS GERAIS (CSS) -->
+    <style>
+        /* Configurações da página para exibição normal no monitor/celular */
+        body {
+            max-width: 21cm;
+            margin: auto;
+            padding: 20px;
+            font-family: Arial, sans-serif;
+            background: #ffffff;
+            color: #000;
+        }
+
+        /* Configuração do tamanho padrão da folha física */
+        @page {
+            size: A4;
+            margin: 1cm;
+        }
+
+        /* Regras aplicadas exclusivamente no momento da impressão física */
+        @media print {
+            /* Oculta os botões e painéis flutuantes para deixar a impressão limpa */
+            .nao-imprimir, .painel-rolagem {
+                display: none !important;
+            }
+
+            body {
+                margin: 0;
+                padding: 0;
+                font-size: 12pt !important;
+            }
+
+            h1 {
+                margin-top: 0;
+                font-size: 18pt !important;
+            }
+
+            /* Compacta as fontes para garantir que o material caiba em 2 páginas */
+            .letra {
+                font-size: 12pt !important;
+                line-height: 1.1 !important;
+            }
+
+            pre, .tablatura {
+                font-size: 10pt !important;
+                line-height: 1.0 !important;
+            }
+        }
+
+        /* Título Principal */
+        h1 {
+            text-align: center;
+        }
+
+        /* Bloco Antigo de Informações (Mantido por compatibilidade) */
+        .info {
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        /* Estilização padrão para os acordes/letras em negrito */
+        .letra b {
+            font-weight: bold;
+            color: #8B4513;
+        }
+
+        /* Formatação da Tablatura da Introdução */
+        .tablatura {
+            font-family: "Courier New", monospace;
+            font-size: 16px;
+            line-height: 1.0;
+            white-space: pre;
+        }
+
+        /* Formatação da Letra com as Cifras */
+        .letra {
+            font-family: "Courier New", monospace;
+            font-size: 22px;
+            line-height: 1.2;
+            white-space: pre;
+        }
+
+        /* Configurações globais para blocos de texto pré-formatados */
+        pre {
+            font-family: "Courier New", monospace;
+            font-size: 18px;
+            line-height: 1.2;
+            white-space: pre;
+        }
+
+        /* Botões de Ação Superiores */
+        .botao {
+            padding: 10px 15px;
+            border: none;
+            background: #8B4513;
+            color: white;
+            cursor: pointer;
+            border-radius: 5px;
+            margin-right: 10px;
+        }
+
+        .botao:hover {
+            background: #A0522D;
+        }
+
+        /* Painel de Controle de Rolagem Automática Flutuante */
+        .painel-rolagem {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(139, 69, 19, 0.95); 
+            color: white;
+            padding: 12px 18px;
+            border-radius: 8px;
+            font-family: Arial, sans-serif;
+            z-index: 1000;
+            font-size: 14px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+        }
+
+        .painel-rolagem button {
+            background: white;
+            color: #8B4513;
+            border: none;
+            padding: 6px 12px;
+            font-weight: bold;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-right: 10px;
+        }
+
+        .painel-rolagem button:hover {
+            background: #f0f0f0;
+        }
+
+        .painel-rolagem input[type="range"] {
+            vertical-align: middle;
+            cursor: pointer;
+            accent-color: white; 
+        }
+
+        /* Formatação estrutural dos Diagramas de Acorde da Viola */
+        .diagrama-acorde {
+            font-family: "Courier New", monospace;
+            font-size: 16px;
+            line-height: 1.0 !important; /* Mantém as linhas ASCII coladas sem espaços vazios */
+            white-space: pre;
+            display: inline-block;
+        }
+
+        /* Alinhamento estrutural do cabeçalho de dados em colunas */
+        .info-container {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            font-family: sans-serif;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+
+        .info-row {
+            display: grid;
+            grid-template-columns: 350px 1fr; /* Coluna 1 fixa em 350px para alinhar os dados verticalmente */
+            gap: 20px; 
+        }
+
+        .info-item {
+            text-align: left; 
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- BARRA DE FERRAMENTAS SUPERIOR (Invisível na impressão) -->
+    <div class="nao-imprimir" style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <a href="../index.html" style="text-decoration: none; color: #8B4513; font-weight: bold; margin-right: 10px;">
+            ⬅ Voltar
+        </a>
+        <button class="botao" onclick="window.print()">
+            🖨️ Imprimir
+        </button>
+        <button class="botao" onclick="mudarTom(-1)">♭ Baixar Tom</button>
+        <button class="botao" onclick="mudarTom(1)">♯ Subir Tom</button>
+        <span style="font-size: 14px; font-weight: bold; color: #8B4513;">Tom Atual: <span id="exibir-tom">C</span></span>
+    </div>
+
+    <hr>
+
+<!-- CABEÇALHO DO DOCUMENTO (Título e Metadados Alinhados) -->
+<h2>🎼 MEU VELHO PAI - toada 🎼</h2>
+
+    <div class="info-container">
+        <!-- Linha 1: Ficha Técnica -->
+        <div class="info-row">
+            <div class="info-item"><b>🎤 Intérprete:</b> Léo Canhoto e Robertinho</div>
+            <div class="info-item"><b>📝 Composição:</b> Léo Canhoto</div>
+        </div>
+        <!-- Linha 2: Informações de Execução -->
+        <div class="info-row">
+            <div class="info-item"><b>🎵 Tom:</b> D </div> 
+            <div class="info-item"><b>🎻 Introdução:</b> A  D  G  D  A  D </div>
+        </div>
+    </div>
+
+    <!-- TABLATURA DA INTRODUÇÃO -->
+    <pre class="tablatura">
+E ╓────────────────────────────────────────────────────────┬────────────────────────────────────╖
+B ╟────────────────────────────────────────────────────────┼────────────────────────────────────╢
+G#╟────────────────────────────────────────────────────────┼────────────────────────────────────╢
+E ╟────────────────────────────────────────────────────────┼────────────────────────────────────╢
+B ╙────────────────────────────────────────────────────────┴────────────────────────────────────╜ </pre>
+
+
+<pre class="letra"> <b>
+           D               G              D </b>
+Meu velho pai, preste atenção no que lhe digo <b>
+                                                 A</b>
+Meu pobre papai querido, Enxugue as lágrimas do rosto <b>
+                          G          A</b>
+Porque, papai, que você chora tão sozinho <b>
+       G            A                         D</b>
+Me conta, meu papaizinho, O que lhe causa desgosto <b>
+         D           G          D</b>
+Estou notando que você está cansado <b>
+                     D7                           G</b>
+Meu pobre velho adorado, é seu filho que está falando <b>
+                       A            D</b>
+Quero saber qual é a tristeza que existe <b>
+        Bm          Em             A              D</b>
+Não quero ver você triste, por que é que está chorando? <b>
+
+
+Introdução: ( A  D  G )  /  ( D  A  D )
+
+
+            D             G           D</b>
+Quando lhe vejo, tão tristonho desse jeito <b>
+                                              A</b>
+Sinto estremecer meu peito ao pulsar meu coração <b>
+                        G            A</b>
+Meu pobre pai, você sofreu pra me criar <b>
+      G              A                       D</b>
+Agora eu vou lhe cuidar, esta é minha obrigação <b>
+           D            G        D</b>
+Não tenha medo, meu velhinho adorado <b>
+                       D7                       G</b>
+Estarei sempre ao seu lado, não lhe deixarei jamais <b>
+                        A            D</b>
+Eu sou o sangue do seu sangue, papaizinho <b>
+          Bm         Em            A            D</b>
+Não vou lhe deixar sozinho, não tenha medo, meu pai <b>
+
+
+
+
+
+Introdução: ( A  D  G )  /  ( D  A  D )
+
+
+
+
+
+         D            G            D</b>
+Você sofreu quando eu era ainda criança <b>
+                                            A</b>
+A sua grande esperança era me ver homem formado <b>
+                            G             A</b>
+Eu fiquei grande, estou seguindo o meu caminho <b>
+     G           A                              D</b>
+E você ficou velhinho, mas estou sempre ao seu lado <b>
+           D                G            D</b>
+Meu pobre pai, seus passos longos silenciaram <b>
+                    D7                        G</b>
+Seus cabelos branquiaram, seu olhar se escureceu <b>
+                     A           D</b>
+A sua voz quase que não se ouve mais <b>
+        Bm          Em              A          D</b>
+Não tenha medo, meu pai, quem cuida de você sou eu <b>
+
+
+
+          A             G            D</b>
+Meu papaizinho, não precisa mais chorar <b>
+                      A          G            D   D7</b>
+Saiba que não vou deixar você sozinho, abandonado <b>
+             G            A               D</b>
+Eu sou seu guia, sou seu tempo, sou seus passos <b>
+         Bm             Em              A           D</b>
+Sou sua luz e sou seus braços, Sou seu filho idolatrado <b>
+
+[Final] A  D  G  /   D  A  D
+
+<pre class="diagrama-acorde">
+       A         Em        D         Bm        G
+   ╒═╤═╤═╤═╕ ╒═╤═╤═╤═╕ ╒═╤═╤═╤═╕ ╒═╤═╤═╤═╕ ╒═╤═╤═╤═╕
+1° │ │ 1 │ │ │ │ │ │ │ │ │ 1 │ │ │ │ │ │ │ │ │ │ │ │
+   ├─┼─┼─┼─┤ ├─┼─┼─┼─┤ ├─┼─┼─┼─┤ ├─┼─┼─┼─┤ ├─┼─┼─┼─┤
+2° 2 │ │ 3 │ │ │ │ │ │ │ 2 │ │ │ │ │ │ │ │ │ │ │ │ │
+   ├─┼─┼─┼─┤ ├─┼─┼─┼─┤ ├─┼─┼─┼─┤ ├─┼─┼─┼─┤ ├─┼─┼─┼─┤
+3° │ │ │ │ │ │ 2 3 │ │ 3 │ │ 4 │ │ │ │ │ │ 1 1 1 1 1
+   ├─┼─┼─┼─┤ ├─┼─┼─┼─┤ ├─┼─┼─┼─┤ ├─┼─┼─┼─┤ ├─┼─┼─┼─┤
+4° │ │ │ │ │ │ │ │ │ │ │ │ │ │ │ │ │ │ │ │ │ │ │ │ │
+   ├─┼─┼─┼─┤ ├─┼─┼─┼─┤ ├─┼─┼─┼─┤ ├─┼─┼─┼─┤ ├─┼─┼─┼─┤
+5° │ │ │ │ │ │ │ │ │ │ │ │ │ │ │ │ 1 │ │ 2 │ │ │ │ │
+   ├─┼─┼─┼─┤ ├─┼─┼─┼─┤ ├─┼─┼─┼─┤ ├─┼─┼─┼─┤ ├─┼─┼─┼─┤
+6° │ │ │ │ │ │ │ │ │ │ │ │ │ │ │ │ │ 3 4 │ │ │ │ │ │
+   ├─┼─┼─┼─┤ ├─┼─┼─┼─┤ ├─┼─┼─┼─┤ ├─┼─┼─┼─┤ ├─┼─┼─┼─┤
+7° │ │ │ │ │ │ │ │ │ │ │ │ │ │ │ │ │ │ │ │ │ │ │ │ │
+   ├─┼─┼─┼─┤ ├─┼─┼─┼─┤ ├─┼─┼─┼─┤ ├─┼─┼─┼─┤ ├─┼─┼─┼─┤
+8° │ │ │ │ │ │ │ │ │ │ │ │ │ │ │ │ │ │ │ │ │ │ │ │ │
+   ╘═╧═╧═╧═╛ ╘═╧═╧═╧═╛ ╘═╧═╧═╧═╛ ╘═╧═╧═╧═╛ ╘═╧═╧═╧═╛
+
+
+</pre>
+
+<!-- Painel de Controle de Rolagem -->
+<div class="painel-rolagem">
+    <button id="btn-autoscroll" onclick="alternarRolagem()">▶ Iniciar</button>
+    <label for="velocidade">Velocidade:</label>
+    <input type="range" id="velocidade" min="1" max="10" value="3" onchange="atualizarVelocidade()">
+</div>
+
+<script>
+    // --- LÓGICA DE TRANSPOSIÇÃO DE TOM ---
+    const notas = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
+    let semitonsAtuais = 0;
+
+    function transporAcorde(acorde, semitons) {
+        const match = acorde.match(/^([A-G]#?| [A-G]b?)(.*)$/);
+        if (!match) return acorde;
+
+        let nota = match[1];
+        const sufixo = match[2];
