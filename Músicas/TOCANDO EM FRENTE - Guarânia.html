@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>Tocando em Frente</title>
+
+<style>
+
+/* Página normal */
+body{
+    max-width: 21cm;
+    margin:auto;
+    padding:20px;
+    font-family:Arial, sans-serif;
+    background:#ffffff;
+    color:#000;
+}
+
+/* Formato A4 */
+@page{
+    size:A4;
+    margin:1cm;
+}
+
+/* Impressão */
+@media print{
+
+    .nao-imprimir{
+        display:none;
+    }
+
+    body{
+        margin:0;
+        padding:0;
+    }
+
+    h1{
+        margin-top:0;
+    }
+}
+
+h1{
+    text-align:center;
+}
+
+.info{
+    margin-bottom:15px;
+    font-size:14px;
+}
+.letra b{
+    font-weight:bold;
+    color:#8B4513;
+}
+
+.tablatura{
+    font-family:"Courier New", monospace;
+    font-size:16px;
+    line-height:1.0;
+    white-space:pre;
+}
+
+.letra{
+    font-family:"Courier New", monospace;
+    font-size:22px;
+    line-height:1.2;
+    white-space:pre;
+}
+
+pre{
+    font-family:"Courier New", monospace;
+    font-size:18px;
+    line-height:1.2;
+    white-space:pre;
+}
+
+.botao{
+    padding:10px 15px;
+    border:none;
+    background:#8B4513;
+    color:white;
+    cursor:pointer;
+    border-radius:5px;
+    margin-right:10px;
+}
+
+.botao:hover{
+    background:#A0522D;
+}
+
+/* Painel de Controle de Rolagem Flutuante */
+.painel-rolagem {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: rgba(139, 69, 19, 0.95); 
+    color: white;
+    padding: 12px 18px;
+    border-radius: 8px;
+    font-family: Arial, sans-serif;
+    z-index: 1000;
+    font-size: 14px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+}
+
+.painel-rolagem button {
+    background: white;
+    color: #8B4513;
+    border: none;
+    padding: 6px 12px;
+    font-weight: bold;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-right: 10px;
+}
+
+.painel-rolagem button:hover {
+    background: #f0f0f0;
+}
+
+.painel-rolagem input[type="range"] {
+    vertical-align: middle;
+    cursor: pointer;
+    accent-color: white; 
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="nao-imprimir" style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+
+    <a href="../index.html" style="text-decoration: none; color: #8B4513; font-weight: bold; margin-right: 10px;">
+        ⬅ Voltar
+    </a>
+
+    <button
+        class="botao"
+        onclick="window.print()">
+        🖨️ Imprimir
+    </button>
+
+    <!-- Novos botões de alterar o tom -->
+    <button class="botao" onclick="mudarTom(-1)">♭ Baixar Tom</button>
+    <button class="botao" onclick="mudarTom(1)">♯ Subir Tom</button>
+    <span style="font-size: 14px; font-weight: bold; color: #8B4513;">Tom Atual: <span id="exibir-tom">B</span></span>
+
+</div>
+
+<hr>
+
+<h1>🌾 TOCANDO EM FRENTE 🌾</h1>
+
+<div class="info">
+
+    <b>🎤 Intérprete:</b>
+    Almir Sater
+
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+    <b>🎼 Tom Original:</b>
+    D
+
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+    <b>🎻 Introdução</b>
+
+</div>
+
+<pre class="letra"> <b>
+ <span>A</span>                                 <span>G</span></b>
+   Ando devagar porque já tive pressa
+
+E levo esse sorriso<b>
+             <span>D</span></b>
+Porque já chorei demais<b>
+
+ <span>A</span></b>
+Hoje me sinto mais forte<b>
+                 <span>G</span></b>
+Mais feliz quem sabe
+
+Eu só levo a certeza<b>
+              <span>D</span></b>
+De que muito pouco eu sei<b>
+
+
+  <span>F</span>             <span>Dm</span>           <span>F</span></b>
+Conhecer as manhas e as manhãs<b>
+               <span>Dm</span>            <span>C</span></b>
+O sabor das massas e das maçãs<b>
+  <span>F</span>            <span>Dm</span>                <span>F</span> </b>
+É preciso o amor pra poder pulsar<b>
+            <span>Dm</span>               <span>F</span> </b>
+é preciso paz pra poder sorrir<b>
+              <span>C</span> </b>
+é preciso a chuva para florir<b>
+
+  <span>G</span>                                     <span>F</span> </b>
+Penso que cumprir a vida seja simplesmente<b>
+                                        <span>C</span></b>
+Compreender a marcha, e ir tocando em frente<b>
+  <span>G</span>                                    <span>F</span> </b>
+Como um velho boiadeiro levando a boiada<b>
+                                       <span>C</span></b>
+eu vou tocando os dias pela longa estrada eu vou<b>
+      <span>G</span></b>
+estrada eu sou<b>
+
+  <span>F</span>             <span>Dm</span>           <span>F</span></b>
+Conhecer as manhas e as manhãs<b>
+               <span>Dm</span>            <span>C</span></b>
+O sabor das massas e das maçãs<b>
+  <span>F</span>            <span>Dm</span>                <span>F</span> </b>
+É preciso o amor pra poder pulsar<b>
+            <span>Dm</span>               <span>F</span></b> 
+é preciso paz pra poder sorrir<b>
+              <span>C</span></b> 
+é preciso a chuva para florir<b>
+
+
+  <span>G</span>                                  <span>F</span> </b>
+Todo mundo ama um dia todo mundo chora<b>
+                                       <span>C</span> </b>
+Um dia a gente chega, no outro vai embora<b>
+  <span>G</span>                               <span>F</span> </b>
+Cada um de nós compõe a sua história<b>
+                                     <span>C</span> </b>
+E cada ser em si, carrega o dom de ser capaz<b>
+   G</span> </b>
+E ser feliz<b>
+
+  <span>F</span>             <span>Dm</span>           <span>F</span> </b>
+Conhecer as manhas e as manhãs<b>
+               <span>Dm</span>            <span>C</span></b>
+O sabor das massas e das maçãs<b>
+  <span>F</span>            <span>Dm</span>                <span>F</span> </b>
+É preciso o amor pra poder pulsar<b>
+            <span>Dm</span>               <span>F</span> </b>
+é preciso paz pra poder sorrir<b>
+              <span>C</span> </b>
+é preciso a chuva para florir<b>
+
+
+
+  <span>G</span>                             <span>F</span> </b>
+Ando devagar porque já tive pressa<b>
+                                   <span>C</span></b>
+E levo esse sorriso, porque já chorei demais<b>
+  <span>G</span>                               <span>F</span> </b>
+Cada um de nós compõe a sua história<b>
+                                     <span>C</span> </b>
+E cada ser em si, carrega o dom de ser capaz<b>
+    <span>G</span> </b>
+E ser feliz <b>
+
+</pre>
+
+<!-- Painel de Controle de Rolagem -->
+<div class="painel-rolagem nao-imprimir">
+    <button id="btn-autoscroll" onclick="alternarRolagem()">▶ Iniciar</button>
+    <label for="velocidade">Velocidade:</label>
+    <input type="range" id="velocidade" min="1" max="10" value="3" onchange="atualizarVelocidade()">
+</div>
+
+<script>
+    // --- LÓGICA DE TRANSPOSIÇÃO DE TOM ---
+    const notas = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
+    let semitonsAtuais = 0;
+
+    function transporAcorde(acorde, semitons) {
+        // Expressão regular para isolar a nota fundamental (ex: C, C#, G#) do restante do acorde (ex: 9, m, °)
+        const match = acorde.match(/^([A-G]#?| [A-G]b?)(.*)$/);
+        if (!match) return acorde;
+
+        let nota = match[1];
+        const sufixo = match[2];
+
+        // Converte bemol para o equivalente sustenido para simplificar o cálculo
+        if (nota.endsWith('b')) {
+            const equivalentes = { 'Db':'C#', 'Eb':'D#', 'Gb':'F#', 'Ab':'G#', 'Bb':'A#' };
+            nota = equivalentes[nota] || nota;
+        }
+
+        let indice = notas.indexOf(nota);
+        if (indice === -1) return acorde;
+
+        // Calcula o novo índice no array circular de notas
+        let novoIndice = (indice + semitons) % 12;
+        if (novoIndice < 0) novoIndice += 12;
+
+        return notas[novoIndice] + sufixo;
+    }
+
+    function mudarTom(direcao) {
+        semitonsAtuais += direcao;
+        
+        // Atualiza todos os spans de acordes na página
+        const elementosAcordes = document.querySelectorAll('.letra b span');
+        elementosAcordes.forEach(span => {
+            span.innerText = transporAcorde(span.innerText, direcao);
+        });
+
+        // Atualiza o indicador de tom no topo do menu
+        const indicadorTom = document.getElementById('exibir-tom');
+        indicadorTom.innerText = transporAcorde(indicadorTom.innerText, direcao);
+    }
+
+
+    // --- LÓGICA DE ROLAGEM AUTOMÁTICA ---
+    let intervaloRolagem = null;
+    let velocidade = 3; 
+
+    function alternarRolagem() {
+        const btn = document.getElementById('btn-autoscroll');
+        
+        if (intervaloRolagem) {
+            clearInterval(intervaloRolagem);
+            intervaloRolagem = null;
+            btn.innerText = "▶ Iniciar";
+        } else {
+            intervaloRolagem = setInterval(function() {
+                window.scrollBy(0, 1); 
+            }, obterTempoIntervalo(velocidade));
+            
+            btn.innerText = "❚❚ Pausar";
+        }
+    }
+
+    function atualizarVelocidade() {
+        velocidade = document.getElementById('velocidade').value;
+        if (intervaloRolagem) {
+            alternarRolagem();
+            alternarRolagem();
+        }
+    }
+
+    function obterTempoIntervalo(v) {
+        const tempos = { 1: 95, 2: 75, 3: 55, 4: 40, 5: 30, 6: 22, 7: 15, 8: 10, 9: 6, 10: 3 };
+        return tempos[v] || 55;
+    }
+</script>
+
+</body>
+</html>
