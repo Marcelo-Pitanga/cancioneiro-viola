@@ -78,6 +78,20 @@
             white-space: pre;
         }
 
+        /* ESTILO DO TRECHO DECLAMADO (Azul escuro, negrito e com recuo pedagógico) */
+        .declamado {
+            font-family: Arial, sans-serif;
+            font-size: 16px;
+            font-weight: bold;
+            color: #1a365d; /* Lindo tom de azul escuro profissional */
+            line-height: 1.5;
+            margin: 20px 0;
+            padding: 12px 18px;
+            background-color: #f4f7fa; /* Fundo suave para dar aspecto de caixa de dica */
+            border-left: 5px solid #2b6cb0; /* Barrinha azul na lateral esquerda */
+            border-radius: 4px;
+        }
+
         /* Formatação da Letra com as Cifras */
         .letra {
             font-family: "Courier New", monospace;
@@ -193,8 +207,8 @@
 
     <hr>
 
-<!-- CABEÇALHO DO DOCUMENTO (Título e Metadados Alinhados) -->
-<h2>🎼BRASIL CABOCLO - toadaa 🎼</h2>
+    <!-- CABEÇALHO DO DOCUMENTO (Título e Metadados Alinhados) -->
+    <h2>🎼BRASIL CABOCLO - toadaa 🎼</h2>
 
     <div class="info-container">
         <!-- Linha 1: Ficha Técnica -->
@@ -205,8 +219,8 @@
         <!-- Linha 2: Informações de Execução -->
         <div class="info-row">
             <div class="info-item"><b>🎵 Tom:</b> <span>A</span></div>
-<div class="info-item"><b>🎻 Introdução:</b> <span>A</span> <span>E7</span> <span>A</span> <span>E7</span> <span>A</span></div>			
-         </div>
+            <div class="info-item"><b>🎻 Introdução:</b> <span>A</span> <span>E7</span> <span>A</span> <span>E7</span> <span>A</span></div>			
+        </div>
     </div>
 
     <!-- TABLATURA DA INTRODUÇÃO -->
@@ -216,15 +230,20 @@ B ╟─────────────────────────
 G#╟──8──8──7──6──6──5──3───10──8──8──7──5───8──6──6──5───6──5───────────10────────╢
 E ╟─────────────────────────────────────────────────────────────────────────9──8──╢
 B ╙───────────────────────────────────────────────────────────────────────────────╜</pre>
-Declamado:
-"Amanhecer na minha roça, vem surgindo o clarão
- Caboclo deixa a palhoça pra fazê a plantação
- O carro de boi gemendo no arto do chapão
- Os passarinho cantando, fazendo um baruião
- Esse é o Brasil caboclo, esse é o meu sertão"
 
-<pre class="letra"> <b>     
-   <span>A</span>                       <span>E7</span></span></b>
+    <!-- TEXTO DECLAMADO ESTILIZADO -->
+    <div class="declamado">
+        📢 <b>Declamado:</b><br>
+        "Amanhecer na minha roça, vem surgindo o clarão<br>
+        Caboclo deixa a palhoça pra fazê a plantação<br>
+        O carro de boi gemendo no arto do chapão<br>
+        Os passarinho cantando, fazendo um baruião<br>
+        Esse é o Brasil caboclo, esse é o meu sertão"
+    </div>
+
+    <!-- LETRA E CIFRAS DA MÚSICA -->
+    <pre class="letra"> <b>     
+   <span>A</span>                       <span>E7</span></b>
 Casinha de paia lá no riberão<b>
                                <span>A</span></b>
 Uma linda cabocla e um cavalo bão<b>
@@ -232,6 +251,7 @@ Uma linda cabocla e um cavalo bão<b>
 Som duma viola       alegra a solidão<b>
                    <span>A</span>      <span>E7</span>                  <span>A</span></b>
 Esse é o Brasil Caboclo      Esse é o meu sertão<b>
+
 
     
 
