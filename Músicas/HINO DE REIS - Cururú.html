@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title> HINO DE REIS - Cururú</title>
+
+<style>
+
+/* Página normal */
+body{
+    max-width: 21cm;
+    margin:auto;
+    padding:20px;
+    font-family:Arial, sans-serif;
+    background:#ffffff;
+    color:#000;
+}
+
+/* Formato A4 */
+@page{
+    size:A4;
+    margin:1cm;
+}
+
+/* Impressão */
+@media print{
+
+    .nao-imprimir, .painel-rolagem {
+        display:none !important;
+    }
+
+    body{
+        margin:0;
+        padding:0;
+        font-size: 12pt !important;
+    }
+
+    h1{
+        margin-top:0;
+        font-size: 18pt !important;
+    }
+
+    /* Reduz o tamanho da letra e cifra para caber em 2 páginas e liberar espaço para os diagramas */
+    .letra {
+        font-size: 12pt !important;
+        line-height: 1.1 !important;
+    }
+
+    pre, .tablatura {
+        font-size: 10pt !important;
+        line-height: 1.0 !important;
+    }
+}
+
+h1{
+    text-align:center;
+}
+
+.info{
+    margin-bottom:15px;
+    font-size:14px;
+}
+.letra b{
+    font-weight:bold;
+    color:#8B4513;
+}
+
+.tablatura{
+    font-family:"Courier New", monospace;
+    font-size:16px;
+    line-height:1.0;
+    white-space:pre;
+}
+
+.letra{
+    font-family:"Courier New", monospace;
+    font-size:22px;
+    line-height:1.2;
+    white-space:pre;
+}
+
+pre{
+    font-family:"Courier New", monospace;
+    font-size:18px;
+    line-height:1.2;
+    white-space:pre;
+}
+
+.botao{
+    padding:10px 15px;
+    border:none;
+    background:#8B4513;
+    color:white;
+    cursor:pointer;
+    border-radius:5px;
+    margin-right:10px;
+}
+
+.botao:hover{
+    background:#A0522D;
+}
+
+/* Painel de Controle de Rolagem Flutuante */
+.painel-rolagem {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: rgba(139, 69, 19, 0.95); 
+    color: white;
+    padding: 12px 18px;
+    border-radius: 8px;
+    font-family: Arial, sans-serif;
+    z-index: 1000;
+    font-size: 14px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+}
+
+.painel-rolagem button {
+    background: white;
+    color: #8B4513;
+    border: none;
+    padding: 6px 12px;
+    font-weight: bold;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-right: 10px;
+}
+
+.painel-rolagem button:hover {
+    background: #f0f0f0;
+}
+
+.painel-rolagem input[type="range"] {
+    vertical-align: middle;
+    cursor: pointer;
+    accent-color: white; 
+}
+
+.diagrama-acorde {
+    font-family: "Courier New", monospace;
+    font-size: 16px;
+    line-height: 1.0 !important; /* Força as linhas a ficarem coladas */
+    white-space: pre;
+    display: inline-block; /* Permite colocar um ao lado do outro */
+    margin-right: 20px;    /* Dá um espaço elegante entre cada acorde */
+}
+
+
+</style>
+
+</head>
+
+<body>
+
+<div class="nao-imprimir" style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+
+    <a href="../index.html" style="text-decoration: none; color: #8B4513; font-weight: bold; margin-right: 10px;">
+        ⬅ Voltar
+    </a>
+
+    <button
+        class="botao"
+        onclick="window.print()">
+        🖨️ Imprimir
+    </button>
+
+    <!-- Novos botões de alterar o tom -->
+    <button class="botao" onclick="mudarTom(-1)">♭ Baixar Tom</button>
+    <button class="botao" onclick="mudarTom(1)">♯ Subir Tom</button>
+    <span style="font-size: 14px; font-weight: bold; color: #8B4513;">Tom Atual: <span id="exibir-tom">C</span></span>
+
+</div>
+
+<hr>
+
+<style>
+  .info-container {
+    display: flex;
+    flex-direction: column;
+    gap: 8px; /* Espaço vertical entre as linhas */
+    font-family: sans-serif;
+    margin-top: 15px;
+    font-size: 14px;
+  }
+
+  .info-row {
+    display: grid;
+    /* Divide a linha em duas colunas: a primeira com 220px e a segunda pega o resto */
+    grid-template-columns: 220px 1fr; 
+    gap: 20px; 
+  }
+
+  .info-item {
+    /* Garante que o conteúdo fique alinhado à esquerda dentro da sua coluna */
+    text-align: left; 
+  }
+</style>
+
+
+<h2>🎼 HINO DE REIS - Cururú 🎼</h2>
+
+<div class="info-container">
+    <!-- Primeira Linha: Intérprete e Composição -->
+    <div class="info-row">
+        <div class="info-item"><b>🎤Intérprete:</b> Liu e Léu</div>
+        <div class="info-item"><b>📝Composição:</b> Jack / Tião do Carro</div>
+    </div>
+
+    <!-- Segunda Linha: Tom e Introdução -->
+    <div class="info-row">
+        <div class="info-item"><b>🎵 Tom:</b> E </div> 
+        <div class="info-item"><b>🎻 Introdução:</b> <span>E</span>  <span>A</span>  <span>B7</span>  <span>E</span>  <span>B7</span>  <span>E</span>  <span>A</span>  <span>B7</span>  <span>E</span>  <span>B7</span></div>
+</div>
+<pre class="tablatura"> Viola 
+E ╓────────────────────────────────────────────────────────────────────────────────────5─╖
+B ╟────────────────────────────────────────────────────────────────────────────────────5─╢
+G#╟────────0──1────────0──1────────────────────────────────────────────────────────────5─╢
+E ╟──0──2────────0──2────────3──2──0──────────────0──2──4──2──0──2──4──2──0────────────5─╢
+B ╙───────────────────────────────────3──0──2──3─────────────────────────────3──2──0───5─╜ </pre>
+<pre class="letra"> <b>	
+         <span>A</span>                            <span>D</span></b>
+Vinte e Cinco de dezembro,  Quando o galo deu o sinal<b>
+           <span>E7</span></b>
+Ai que nasceu o Menino Deus<b>
+               <span>A</span>    <span>(E7)</span></b>
+Numa noite de Natal ai ai  (2X)<b>
+
+
+Solo:<span>E</span>  <span>A</span>  <span>B7</span>  <span>E</span>  <span>B7</span>  <span>E</span>  <span>A</span>  <span>B7</span>  <span>E</span>  <span>B7</span>
+
+
+
+      <span>A</span>                       <span>D</span></b>
+A estrela do Oriente,   Fugiu sempre dos Judeus<b>
+         <span>E7</span></b>
+Ai pra avisar os Três reis Santos<b>
+                      <span>A</span>         <span>(E7)</span></b>
+Que o menino Deus nasceu    ai   ai   (2X)<b>
+
+
+
+Solo:<span>E</span>  <span>A</span>  <span>B7</span>  <span>E</span>  <span>B7</span>  <span>E</span>  <span>A</span>  <span>B7</span>  <span>E</span>  <span>B7</span>
+
+
+        <span>A</span>                          <span>D</span></b>
+Os três Reis quando souberam,   Viajaram sem parar<b>
+        <span>E7</span></b>
+Ai cada um trouxe um presente<b>
+                   <span>A</span>         <span>(E7)</span></b>
+Pro menino Deus saudar   ai    ai (2X)<b>
+
+
+
+Solo:<span>E</span>  <span>A</span>  <span>B7</span>  <span>E</span>  <span>B7</span>  <span>E</span>  <span>A</span>  <span>B7</span>  <span>E</span>  <span>B7</span>
+
+
+
+         <span>A</span>                        <span>D</span></b>
+Nesse instante no Ranchinho,   Passou a Estrela da guia<b>
+        <span>E7</span></b>
+Ai visitou todos os presentes<b>
+                <span>A</span>            <span>(E7)</span></b>
+Onde o menino dormia    ai     ai (2X)<b>
+
+
+
+
+Solo:<span>E</span>  <span>A</span>  <span>B7</span>  <span>E</span>  <span>B7</span>  <span>E</span>  <span>A</span>  <span>B7</span>  <span>E</span>  <span>B7</span>
+
+
+
+         <span>A</span>                         <span>D</span></b>
+Deus lhe salve a casa santa,   Onde é sua morada<b>
+         <span>E7</span></b>
+Ai aqui mora o Deus menino<b>
+                  <span>A</span>            <span>(E7)</span></b>
+E a hóstia consagrada     ai     ai (2X)<b>
+
+
+
+Solo:<span>E</span>  <span>A</span>  <span>B7</span>  <span>E</span>  <span>B7</span>  <span>E</span>  <span>A</span>  <span>B7</span>  <span>E</span>  <span>B7</span></div>
+
+
+
+<pre class="diagrama-acorde"> 
+       <span>A</span>         <span>E</span>         <span>E7</span>        <span>D</span>
+   ╒═╤═╤═╤═╕ ╒═╤═╤═╤═╕ ╒═╤═╤═╤═╕ ╒═╤═╤═╤═╕ 
+1° │ │ 1 │ │ │ │ │ │ │ │ │ │ │ │ │ │ 1 │ │ 
+   ├─┼─┼─┼─┤ ├─┼─┼─┼─┤ ├─┼─┼─┼─┤ ├─┼─┼─┼─┤ 
+2° 2 │ │ 3 │ │ │ │ │ │ │ │ │ │ │ │ 2 │ │ │ 
+   ├─┼─┼─┼─┤ ├─┼─┼─┼─┤ ├─┼─┼─┼─┤ ├─┼─┼─┼─┤ 
+3° │ │ │ │ │ │ │ │ │ │ │ │ │ 4 │ 3 │ │ 4 │ 
+   ├─┼─┼─┼─┤ ├─┼─┼─┼─┤ ├─┼─┼─┼─┤ ├─┼─┼─┼─┤ 
+4° │ │ │ │ │ │ │ │ │ │ │ │ │ │ │ │ │ │ │ │ 
+   ├─┼─┼─┼─┤ ├─┼─┼─┼─┤ ├─┼─┼─┼─┤ ├─┼─┼─┼─┤ 
+5° │ │ │ │ │ │ │ │ │ │ │ │ │ │ │ │ │ │ │ │ 
+   ├─┼─┼─┼─┤ ├─┼─┼─┼─┤ ├─┼─┼─┼─┤ ├─┼─┼─┼─┤ 
+6° │ │ │ │ │ │ │ │ │ │ │ │ │ │ │ │ │ │ │ │ 
+   ├─┼─┼─┼─┤ ├─┼─┼─┼─┤ ├─┼─┼─┼─┤ ├─┼─┼─┼─┤ 
+7° │ │ │ │ │ │ │ │ │ │ │ │ │ │ │ │ │ │ │ │
+   ├─┼─┼─┼─┤ ├─┼─┼─┼─┤ ├─┼─┼─┼─┤ ├─┼─┼─┼─┤ 
+8° │ │ │ │ │ │ │ │ │ │ │ │ │ │ │ │ │ │ │ │ 
+   ╘═╧═╧═╧═╛ ╘═╧═╧═╧═╛ ╘═╧═╧═╧═╛ ╘═╧═╧═╧═╛   
+   
+   </div>
+
+</pre>
+
+<!-- Painel de Controle de Rolagem (Sem os botões repetidos de tom) -->
+<div class="painel-rolagem nao-imprimir">
+    <button id="btn-autoscroll" onclick="alternarRolagem()">▶ Iniciar Rolagem</button>
+    <label for="velocidade">Velocidade:</label>
+    <input type="range" id="velocidade" min="1" max="10" value="3" onchange="atualizarVelocidade()">
+</div>
+
+
+<script>
+    // --- LÓGICA DE TRANSPOSIÇÃO DE TOM ---
+    const notas = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
+    let semitonsAtuais = 0;
+
+    function transporAcorde(acorde, semitons) {
+        // Encontra a nota base e o sufixo (ex: em "Am7", nota = "A", sufixo = "m7")
+        const match = acorde.trim().match(/^([A-G]#?| [A-G]b?)(.*)$/);
+        if (!match) return acorde;
+
+        let nota = match[1].trim();
+        const sufixo = match[2];
+
+        // Encontra a posição da nota no array
+        let index = notas.indexOf(nota);
+        if (index === -1) return acorde;
+
+        // Calcula a nova nota somando ou subtraindo os semitons
+        let novoIndex = (index + semitons) % 12;
+        if (novoIndex < 0) novoIndex += 12; // Garante que o índice não seja negativo
+
+        return notas[novoIndex] + sufixo;
+    }
+
+    function mudarTom(direcao) {
+        semitonsAtuais += direcao;
+        
+        // Atualiza o texto informativo do tom no painel
+        const display = document.getElementById("display-semitons");
+        if (semitonsAtuais === 0) {
+            display.innerText = "(Tom Original)";
+        } else {
+            display.innerText = (semitonsAtuais > 0 ? "+" : "") + semitonsAtuais + " Semitões";
+        }
+
+        // Procura todas as tags <span> dentro da classe .letra e altera os acordes
+        const spans = document.querySelectorAll(".letra span");
+        spans.forEach(span => {
+            span.innerText = transporAcorde(span.innerText, direcao);
+        });
+    }
+
+    // --- LÓGICA DE ROLAGEM AUTOMÁTICA ---
+    let rolagemAtiva = false;
+    let intervaloRolagem = null;
+
+    function alternarRolagem() {
+        const btn = document.getElementById("btn-autoscroll");
+        if (rolagemAtiva) {
+            clearInterval(intervaloRolagem);
+            btn.innerText = "▶ Iniciar Rolagem";
+            rolagemAtiva = false;
+        } else {
+            rolagemAtiva = true;
+            btn.innerText = "⏸ Pausar Rolagem";
+            iniciarIntervalo();
+        }
+    }
+
+    function iniciarIntervalo() {
+        if (intervaloRolagem) clearInterval(intervaloRolagem);
+        
+        const velocidadeInput = document.getElementById("velocidade").value;
+        // Transforma o valor do slider (1 a 10) em milissegundos de atualização
+        const tempo = 110 - (velocidadeInput * 10); 
+
+        intervaloRolagem = setInterval(() => {
+            window.scrollBy(0, 1); // Rola a tela 1 pixel para baixo
+        }, tempo);
+    }
+
+    function atualizarVelocidade() {
+        if (rolagemAtiva) {
+            iniciarIntervalo(); // Ajusta o ritmo em tempo real se estiver rolando
+        }
+    }
+	
+	function mudarTom(direcao) {
+    semitonsAtuais += direcao;
+    
+    // MUDANÇA AQUI: Tiramos o ".letra" para capturar todos os spans da página de uma vez só!
+    const spans = document.querySelectorAll("span");
+    spans.forEach(span => {
+        // Altera a nota de todos os spans e ignora apenas o display "Tom Atual" lá de cima
+        if (span.id !== "exibir-tom" && span.innerText.trim() !== "") {
+            span.innerText = transporAcorde(span.innerText, direcao);
+        }
+    });
+
+    // Atualiza o display do Tom Atual lá na barra de ferramentas superior
+    const tomExibicao = document.getElementById("exibir-tom");
+    let notaTomBase = tomOriginal.replace("m", "");
+    let sufixoTom = tomOriginal.includes("m") ? "m" : "";
+    
+    let indexTom = notas.indexOf(notaTomBase);
+    let novoIndexTom = (indexTom + semitonsAtuais) % 12;
+    if (novoIndexTom < 0) novoIndexTom += 12;
+    
+    tomExibicao.innerText = notas[novoIndexTom] + sufixoTom;
+}
+
+</script>
